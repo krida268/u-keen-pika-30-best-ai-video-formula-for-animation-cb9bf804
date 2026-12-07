@@ -1,6 +1,6 @@
 # Best AI Video Formula for Animation
 
-LOCK-3: a compact, repeatable formula for AI animation video that locks one character, one sound, and one look across every scene — character sheet + fixed seed + reference image, one voice per character with a fixed sound design and music motif, and stated resolution/style/motion settings — applied scene by scene to "Milo the Orange Cat and the Rain Lantern".
+BEATGRID-15: a compact, repeatable formula for AI animation video that builds the soundtrack first and animates to it — a 72bpm beat grid (1 beat = 20 frames at 24fps, 15s = 18 beats), an 18-panel silent animatic, median-of-3 generation with numeric acceptance gates (face ≥0.92, scarf ΔE ≤3, flicker ≤2%, sync ≤40ms) and a 315-credit re-roll cap — applied scene by scene to "Milo the Orange Cat and the Rain Lantern".
 
 [![make.fun · u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804](https://make.fun/badge/u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804.svg)](https://make.fun/bounty/u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804)
 [![rank](https://make.fun/badge/u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804/krida268/u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804/rank.svg)](https://make.fun/bounty/u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-keen-pika-30-best-ai-video-formula-for-animation-cb9bf804)
