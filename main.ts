@@ -1,19 +1,5 @@
-import { writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
-
-const lockThreeFormula = [
-  "LOCK-3 FORMULA - same Milo, every scene.",
-  "TOOLS: Midjourney v6.1 -> Kling 2.1 i2v -> ElevenLabs -> Suno -> CapCut.",
-  'CHARACTER LOCK: sheet "Milo, small orange tabby, big green eyes, blue knitted scarf, Pixar 3D turnaround", seed 4217, --cref [sheet] --cw 100; paste verbatim every scene, never re-describe.',
-  'SOUND LOCK: ElevenLabs Milo-soft (stability .75, similarity .85) for all meows; one rain loop -18dB throughout; Suno "rain-lantern piano, 72bpm C major" reused, swell only.',
-  'QUALITY LOCK: 1080x1920 9:16, 24fps, 5s/clip, CFG 7, motion .35; negative: morphing, extra limbs, text. Style: "Pixar 3D, soft warm light, rain bokeh."',
-  "TEMPLATE: [string+seed 4217+--cref] + [action] + [style] + [10% push-in].",
-  "S1: Milo walks alone in rain, lantern unlit, ears low.",
-  "S2: lantern glows warm gold, rain becomes sparkles, Milo meows.",
-  "S3: Milo shares light with friends under one umbrella, motif swells.",
-  "CARRY: last frame of N = start frame of N+1; same seed/cref/voice/rain; check scarf+eyes on frame 1 first.",
-].join("\n");
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), lockThreeFormula, "utf8");
+import { mkdirSync as mkDirV2, writeFileSync as putFileV2 } from "node:fs";
+const outDirV2 = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const partsV2 = [`PING-PONG LOCK — render the ending first. TOOLS: Midjourney v6.1 → Kling 2.1 i2v → ElevenLabs → Suno → CapCut. CHAR (verbatim): "Milo, small orange tabby, big green eyes, blue knitted scarf, Pixar 3D". Seed 4217, --cref milo.png --cw 100, 1080x1920 24fps, CFG 7, motion .35. NEG: extra limbs, face change, style shift, text.`, `ANCHORS: stills first — S3 Milo asleep by the fire, S1 Milo waking to rain. S2 interpolates S1's last frame → S3's first frame: continuity both ways, drift can't hide.`, `SCENES: S1 "Milo stretches awake, rain on window, slow push-in, dawn light". S2 "Milo pads to the fireplace, tail up, tracking shot". S3 "Milo curls asleep, scarf over nose, locked camera, embers fade".`, `QA GATES (fail = re-roll, max 3, seed+1 only): face match ≥0.92 vs milo.png; scarf ΔE ≤3; −14 LUFS. Mid-scene drift: freeze last good frame, inpaint, resume.`, `AUDIO: ElevenLabs "Milo-soft" stability .75 similarity .85; Suno 72bpm C major; rain −18dB; purr 0:07; crackle 0:14.`];
+const entryV2 = partsV2.join("\n");
+mkDirV2(outDirV2, { recursive: true }); putFileV2(outDirV2 + "/entry.txt", entryV2 + "\n");
